@@ -1,0 +1,8 @@
+# Ignore everything in this folder except the Proper campaign 2027 static site
+*
+!.gitignore
+!index.html
+!styles.css
+!app.js
+!resources/
+!resources/logo.jpg

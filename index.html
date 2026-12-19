@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proper campaign 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand" id="brand-link" aria-label="Proper campaign 2027 - Home">
+          <img src="resources/logo.jpg" alt="Proper campaign 2027 logo" class="brand-logo" width="44" height="44">
+          <div class="brand-text">
+            <h1 class="site-title">Proper campaign 2027</h1>
+            <p class="site-subtitle">Medical Study Timetable</p>
+          </div>
+        </a>
+
+        <nav class="header-actions" aria-label="Timetable controls">
+          <button type="button" class="btn btn-primary" id="jump-today-btn" aria-label="Jump to today">
+            Today
+          </button>
+
+          <div class="io-actions">
+            <button type="button" class="btn btn-ghost" id="export-btn" aria-label="Export timetable as JSON">
+              Export
+            </button>
+            <button type="button" class="btn btn-ghost" id="import-btn" aria-label="Import timetable from JSON">
+              Import
+            </button>
+            <input type="file" id="import-file-input" accept="application/json,.json" hidden>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="theme-toggle-btn"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            title="Toggle light and dark theme"
+          >
+            <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
+            <span class="theme-label" id="theme-label">Dark</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <main class="main-content" id="main-content">
+      <!-- Screen 1: All Dates (Home View) -->
+      <section id="home-view" class="view home-view" aria-labelledby="home-heading">
+        <div class="view-intro">
+          <div>
+            <h2 id="home-heading" class="section-heading">All Study Dates</h2>
+            <p class="section-meta" id="range-summary"></p>
+          </div>
+        </div>
+
+        <section class="legend-card" aria-label="Subject colour legend">
+          <h3 class="legend-title">Subjects</h3>
+          <ul class="legend-list" id="home-legend"></ul>
+        </section>
+
+        <div class="months-grid" id="months-container"></div>
+      </section>
+
+      <!-- Screen 2: Day View -->
+      <section id="day-view" class="view day-view" aria-labelledby="day-heading" hidden>
+        <div class="day-toolbar">
+          <button type="button" class="btn btn-ghost" id="back-btn" aria-label="Back to all dates">
+            &larr; All dates
+          </button>
+
+          <div class="day-nav-group" role="group" aria-label="Day navigation">
+            <button type="button" class="btn btn-ghost" id="prev-day-btn" aria-label="Previous day">
+              &lsaquo; Prev
+            </button>
+            <button type="button" class="btn btn-ghost" id="next-day-btn" aria-label="Next day">
+              Next &rsaquo;
+            </button>
+            <button type="button" class="btn btn-danger-ghost" id="clear-day-btn" aria-label="Clear all slots for this day">
+              Clear day
+            </button>
+          </div>
+        </div>
+
+        <div class="day-header">
+          <h2 id="day-heading" class="day-title"></h2>
+          <p class="day-summary" id="day-summary"></p>
+        </div>
+
+        <section class="legend-card" aria-label="Subject colour legend">
+          <h3 class="legend-title">Subjects</h3>
+          <ul class="legend-list" id="day-legend"></ul>
+        </section>
+
+        <div class="day-layout">
+          <div class="slots-panel">
+            <ol class="slots-list" id="slots-list" aria-label="Hourly study slots"></ol>
+          </div>
+
+          <aside class="mini-calendar-panel" aria-label="Month mini calendar">
+            <div class="mini-calendar-card" id="mini-calendar"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
