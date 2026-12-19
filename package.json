@@ -1,0 +1,15 @@
+{
+  "name": "proper-campaign-2027",
+  "version": "2.0.0",
+  "description": "Proper campaign 2027 — Medical Study Timetable with Dual Auth and Admin Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "google-auth-library": "^9.15.1"
+  }
+}

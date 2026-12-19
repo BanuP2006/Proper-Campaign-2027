@@ -10,16 +10,19 @@
   --muted: #64748B;
   --accent: #7C3AED;
   --accent-contrast: #FFFFFF;
-  --accent-soft: rgba(124, 58, 237, 0.12);
+  --accent-soft: rgba(124, 58, 237, 0.10);
+  --accent-week-bg: rgba(124, 58, 237, 0.055);
   --surface-hover: #F1F5F9;
+  --break-bg: rgba(100, 116, 139, 0.12);
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --transition: 160ms ease;
+  --row-height: 64px;
 }
 
 [data-theme="dark"] {
@@ -30,10 +33,12 @@
   --muted: #94A3B8;
   --accent: #A78BFA;
   --accent-contrast: #0B1120;
-  --accent-soft: rgba(167, 139, 250, 0.18);
+  --accent-soft: rgba(167, 139, 250, 0.16);
+  --accent-week-bg: rgba(167, 139, 250, 0.09);
   --surface-hover: #1E293B;
+  --break-bg: rgba(148, 163, 184, 0.14);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
 *,
@@ -67,7 +72,8 @@ h1, h2, h3, h4 {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
@@ -90,7 +96,7 @@ button {
 }
 
 /* ==========================================================================
-   Layout & Header
+   Layout, Header & Footer
    ========================================================================== */
 
 .app-shell {
@@ -110,7 +116,7 @@ button {
 }
 
 .header-inner {
-  max-width: 80rem;
+  max-width: 82rem;
   margin: 0 auto;
   padding: 0.75rem 1rem;
   display: flex;
@@ -173,6 +179,19 @@ button {
   gap: 0.375rem;
 }
 
+.site-footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
 /* ==========================================================================
    Buttons
    ========================================================================== */
@@ -182,8 +201,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
-  min-height: 2.75rem; /* 44px touch target */
-  padding: 0.5rem 0.875rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   font-size: 0.875rem;
@@ -232,7 +251,8 @@ button {
   color: #EF4444;
 }
 
-.btn-danger-ghost.confirming {
+.btn-danger-ghost.confirming,
+.btn-danger-ghost.confirming:hover:not(:disabled) {
   background-color: #EF4444;
   border-color: #EF4444;
   color: #FFFFFF;
@@ -248,6 +268,7 @@ button {
   background-color: var(--surface-hover);
 }
 
+.btn-svg,
 .theme-icon {
   display: inline-flex;
   align-items: center;
@@ -256,12 +277,16 @@ button {
   height: 1.125rem;
 }
 
+.settings-pill-label {
+  display: none;
+}
+
 /* ==========================================================================
-   Status Toast / Banner
+   Status Banner & All-Day Banner
    ========================================================================== */
 
 .status-banner {
-  max-width: 80rem;
+  max-width: 82rem;
   width: calc(100% - 2rem);
   margin: 0.75rem auto 0;
   padding: 0.75rem 1rem;
@@ -274,19 +299,51 @@ button {
   box-shadow: var(--shadow-sm);
 }
 
+.all-day-banner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px dashed var(--border);
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.all-day-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--surface-hover);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 /* ==========================================================================
    Main Content
    ========================================================================== */
 
 .main-content {
   width: 100%;
-  max-width: 80rem;
+  max-width: 82rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 2.5rem;
+  padding: 1.25rem 0.75rem 2.5rem;
   flex: 1;
 }
 
 .view-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 
@@ -300,6 +357,37 @@ button {
   font-size: 0.9375rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+.dot-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.dot-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.dot-sample {
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-sample.is-official {
+  background-color: var(--text);
+}
+
+.dot-sample.is-plan {
+  background-color: transparent;
+  border: 2px solid var(--text);
 }
 
 /* ==========================================================================
@@ -342,6 +430,12 @@ button {
   line-height: 1.25;
 }
 
+.legend-chip.is-sdl {
+  background-color: var(--surface);
+  color: var(--muted);
+  border: 1.5px dashed var(--border);
+}
+
 .legend-swatch {
   width: 0.625rem;
   height: 0.625rem;
@@ -352,7 +446,7 @@ button {
 }
 
 /* ==========================================================================
-   Screen 1: All Dates Calendar Grid
+   Screen 1: All Dates Calendar Grid (Week Rows + Teaching Week Labels)
    ========================================================================== */
 
 .months-grid {
@@ -365,7 +459,7 @@ button {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 1rem;
+  padding: 0.875rem;
   box-shadow: var(--shadow-sm);
   min-width: 0;
 }
@@ -377,10 +471,11 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-.calendar-grid {
+.calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0.25rem;
+  margin-bottom: 0.25rem;
 }
 
 .weekday-header {
@@ -388,7 +483,42 @@ button {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--muted);
-  padding: 0.25rem 0 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.calendar-weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.calendar-week-row {
+  position: relative;
+  border-radius: var(--radius-sm);
+  padding: 0.1875rem;
+}
+
+.calendar-week-row.is-teaching-week {
+  background-color: var(--accent-week-bg);
+}
+
+.week-row-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.0625rem 0.4375rem;
+  margin: 0 0 0.25rem 0.125rem;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.calendar-week-cells {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
 }
 
 .date-cell-empty {
@@ -401,19 +531,19 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 0.25rem;
-  min-height: 3.125rem;
+  gap: 0.2rem;
+  min-height: 3.25rem;
   width: 100%;
-  padding: 0.375rem 0.125rem;
+  padding: 0.3125rem 0.125rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background-color: transparent;
   color: var(--text);
   font-variant-numeric: tabular-nums;
-  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
-.date-cell:hover {
+.date-cell:hover:not(:disabled) {
   background-color: var(--surface-hover);
   border-color: var(--border);
 }
@@ -440,13 +570,13 @@ button {
 }
 
 .date-cell.is-out-of-range {
-  opacity: 0.32;
+  opacity: 0.30;
   cursor: default;
   pointer-events: none;
 }
 
 .date-number {
-  font-size: 0.875rem; /* 14px mobile minimum */
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.25;
 }
@@ -454,25 +584,68 @@ button {
 .subject-dots {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: 0.1875rem;
   max-width: 100%;
-  min-height: 0.4375rem;
+  min-height: 0.5rem;
 }
 
 .subject-dot {
-  width: 0.4375rem;
-  height: 0.4375rem;
+  width: 0.45rem;
+  height: 0.45rem;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
-.date-cell.is-selected .subject-dot {
+.subject-dot.is-plan {
+  background-color: transparent !important;
+  border-width: 2px;
+  border-style: solid;
+}
+
+.date-cell.is-selected .subject-dot.is-official {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75);
 }
 
+.dots-more {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.date-cell.is-selected .dots-more {
+  color: var(--accent-contrast);
+}
+
+.cell-indicator {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.0625rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell-indicator-ospe {
+  background-color: #EC4899;
+  color: #FFFFFF;
+}
+
+.cell-indicator-eval {
+  background-color: var(--surface);
+  color: var(--muted);
+  border: 1px dashed var(--border);
+}
+
 /* ==========================================================================
-   Screen 2: Day View
+   Screen 2: Day View & Two-Lane Time Grid
    ========================================================================== */
 
 .day-toolbar {
@@ -515,169 +688,334 @@ button {
   align-items: start;
 }
 
-.slots-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.day-grid-column {
+  min-width: 0;
+}
+
+.lane-controls {
   display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-}
-
-.slot-item {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background-color: var(--surface);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
-}
-
-.slot-item.has-subject {
-  border-color: transparent;
-}
-
-.slot-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.5rem;
-  padding: 0.75rem 0.875rem;
-  min-height: 3.25rem;
-}
-
-.slot-trigger {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  width: 100%;
-  min-height: 2.75rem; /* >= 44px */
-  padding: 0;
-  border: none;
-  background: transparent;
-  text-align: left;
-  color: inherit;
+  margin-bottom: 0.75rem;
 }
 
-.slot-time {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.slot-subject-display {
+.segmented-control {
   display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  gap: 0.25rem;
+}
+
+.seg-btn {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
   font-size: 0.875rem;
   font-weight: 600;
+  transition: background-color var(--transition), color var(--transition);
 }
 
-.slot-placeholder {
+.seg-btn.is-active {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.no-official-notice {
+  margin: 0;
+  font-size: 0.875rem;
   color: var(--muted);
   font-weight: 500;
 }
 
-.slot-chevron {
-  font-size: 0.875rem;
-  opacity: 0.75;
-  transition: transform var(--transition);
-}
-
-.slot-item.is-open .slot-chevron {
-  transform: rotate(180deg);
-}
-
-.slot-note-wrap {
-  width: 100%;
-}
-
-.slot-note-input {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
+/* Time Grid Container */
+.time-grid-card {
+  background-color: var(--surface);
   border: 1px solid var(--border);
-  background-color: var(--bg);
-  color: var(--text);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.time-grid-header,
+.time-grid-body {
+  display: grid;
+  grid-template-columns: 3.35rem minmax(0, 3fr) minmax(0, 2fr); /* ~60/40 on narrow screens */
+}
+
+.time-grid-card[data-lane-mode="timetable"] .time-grid-header,
+.time-grid-card[data-lane-mode="timetable"] .time-grid-body {
+  grid-template-columns: 3.35rem minmax(0, 1fr);
+}
+
+.time-grid-card[data-lane-mode="timetable"] .tg-head-plan,
+.time-grid-card[data-lane-mode="timetable"] .lane-plan {
+  display: none;
+}
+
+.time-grid-card[data-lane-mode="plan"] .time-grid-header,
+.time-grid-card[data-lane-mode="plan"] .time-grid-body {
+  grid-template-columns: 3.35rem minmax(0, 1fr);
+}
+
+.time-grid-card[data-lane-mode="plan"] .tg-head-official,
+.time-grid-card[data-lane-mode="plan"] .lane-official {
+  display: none;
+}
+
+.time-grid-header {
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-hover);
+}
+
+.tg-corner,
+.tg-col-head {
+  padding: 0.625rem 0.5rem;
   font-size: 0.875rem;
-  transition: background-color var(--transition), border-color var(--transition);
-}
-
-.slot-note-input::placeholder {
+  font-weight: 700;
   color: var(--muted);
+  text-align: left;
+  border-right: 1px solid var(--border);
 }
 
-/* Contrast-safe note input on dark-text coloured slots (Green, Orange, Yellow) */
-.slot-item.has-subject.text-dark .slot-note-input {
-  background-color: rgba(255, 255, 255, 0.78);
-  border-color: rgba(17, 24, 39, 0.22);
-  color: #111827;
+.tg-col-head:last-child {
+  border-right: none;
 }
 
-.slot-item.has-subject.text-dark .slot-note-input::placeholder {
-  color: rgba(17, 24, 39, 0.65);
+.time-grid-body {
+  position: relative;
 }
 
-/* Contrast-safe note input on light-text coloured slots (Blue, Pink, Red) */
-.slot-item.has-subject.text-light .slot-note-input {
-  background-color: rgba(15, 23, 42, 0.24);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #FFFFFF;
+/* Left Time Gutter */
+.time-gutter {
+  border-right: 1px solid var(--border);
+  background-color: var(--surface);
 }
 
-.slot-item.has-subject.text-light .slot-note-input::placeholder {
-  color: rgba(255, 255, 255, 0.82);
+.gutter-hour {
+  height: var(--row-height);
+  padding: 0.375rem 0.375rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--border);
 }
 
-/* Subject Picker Drawer inside Slot */
-.slot-picker {
-  padding: 0.75rem 0.875rem 0.875rem;
+.gutter-hour:last-child {
+  border-bottom: none;
+}
+
+/* Lanes */
+.lane {
+  position: relative;
+  min-width: 0;
+}
+
+.lane-official {
+  border-right: 1px solid var(--border);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--row-height) - 1px),
+    var(--border) calc(var(--row-height) - 1px),
+    var(--border) var(--row-height)
+  );
+}
+
+.time-grid-card[data-lane-mode="timetable"] .lane-official {
+  border-right: none;
+}
+
+/* Break Bars (Tea & Lunch) */
+.break-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background-color: var(--break-bg);
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  pointer-events: none;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.break-bar.is-tea {
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+/* Official Session Cards (Lane 1) */
+.official-card {
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.125rem;
+  padding: 0.3125rem 0.4375rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  text-align: left;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: filter var(--transition), transform var(--transition);
+}
+
+.official-card:hover {
+  filter: brightness(0.97);
+}
+
+.official-card.is-sdl,
+.official-card.is-no-practical {
+  background-color: var(--surface);
+  color: var(--muted);
+  border: 1.5px dashed var(--border);
+  box-shadow: none;
+}
+
+.official-card.is-combined {
   background-color: var(--surface);
   color: var(--text);
-  border-top: 1px solid var(--border);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.375rem;
+  gap: 0.25rem;
 }
 
-.picker-label {
-  margin: 0 0 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.picker-options {
+.card-top-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
-.picker-option {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.875rem;
-  border-radius: var(--radius-sm);
-  border: 2px solid transparent;
+.card-type-badge {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-title {
   font-size: 0.875rem;
   font-weight: 600;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.picker-option:hover {
-  transform: translateY(-1px);
+.card-meta {
+  font-size: 0.875rem;
+  line-height: 1.2;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.picker-option.is-active {
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+/* Combined multi-group card lines */
+.combined-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  width: 100%;
 }
 
-.picker-clear {
+.combined-group-line {
+  padding: 0.125rem 0.375rem;
+  border-left: 4px solid var(--border);
+  border-radius: 0.25rem;
   background-color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--text);
-  border-color: var(--border);
 }
 
-.picker-clear:hover {
+/* Personal Plan Lane (Lane 2) */
+.lane-plan {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-slot-btn {
+  height: var(--row-height);
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--text);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.125rem;
+  overflow: hidden;
+  transition: background-color var(--transition), filter var(--transition);
+}
+
+.plan-slot-btn:last-child {
+  border-bottom: none;
+}
+
+.plan-slot-btn:hover {
   background-color: var(--surface-hover);
+}
+
+.plan-slot-btn.has-subject:hover {
+  filter: brightness(0.97);
+}
+
+.plan-slot-subject {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plan-slot-placeholder {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plan-slot-note {
+  font-size: 0.875rem;
+  line-height: 1.2;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ==========================================================================
@@ -736,6 +1074,261 @@ button {
 }
 
 /* ==========================================================================
+   Detail / Plan Editor Drawer (Bottom Sheet Mobile / Side Panel Desktop)
+   ========================================================================== */
+
+.drawer-backdrop,
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(15, 23, 42, 0.52);
+}
+
+.detail-drawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  max-height: 85vh;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-header-text {
+  min-width: 0;
+}
+
+.drawer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 0.375rem;
+}
+
+.drawer-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.5625rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.drawer-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.drawer-close {
+  flex-shrink: 0;
+  min-width: 2.75rem;
+  font-size: 1.25rem;
+}
+
+.drawer-body {
+  padding: 1rem 1.25rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.detail-row dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.detail-row dd {
+  margin: 0.125rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-topics {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.detail-group-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.detail-group-card {
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+}
+
+.detail-group-card h4 {
+  font-size: 0.9375rem;
+  margin-bottom: 0.25rem;
+}
+
+.detail-group-card p {
+  margin: 0.125rem 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Subject Picker inside Drawer (SDL quick-fill & My Plan editor) */
+.picker-section-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.picker-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.picker-option {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.picker-option:hover {
+  transform: translateY(-1px);
+}
+
+.picker-option.is-active {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+}
+
+.picker-clear {
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.slot-note-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Settings / Onboarding Modal
+   ========================================================================== */
+
+.modal-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+  width: calc(100% - 2rem);
+  max-width: 28rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.modal-close {
+  min-width: 2.75rem;
+  font-size: 1.25rem;
+}
+
+.modal-desc {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-select {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
@@ -752,18 +1345,24 @@ button {
     font-size: 1.25rem;
   }
 
+  .settings-pill-label {
+    display: inline;
+  }
+
   .date-number {
     font-size: 0.9375rem;
   }
 
-  .slot-main {
-    grid-template-columns: minmax(14rem, auto) minmax(0, 1fr);
-    align-items: center;
-    gap: 1rem;
+  .time-grid-header,
+  .time-grid-body {
+    grid-template-columns: 4.25rem minmax(0, 3fr) minmax(0, 2fr);
   }
 
-  .slot-time {
-    font-size: 1rem;
+  .time-grid-card[data-lane-mode="timetable"] .time-grid-header,
+  .time-grid-card[data-lane-mode="timetable"] .time-grid-body,
+  .time-grid-card[data-lane-mode="plan"] .time-grid-header,
+  .time-grid-card[data-lane-mode="plan"] .time-grid-body {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
   }
 }
 
@@ -774,8 +1373,8 @@ button {
   }
 
   .date-cell {
-    min-height: 3.5rem;
-    padding: 0.5rem 0.25rem;
+    min-height: 3.75rem;
+    padding: 0.4375rem 0.25rem;
   }
 
   .date-number {
@@ -784,6 +1383,20 @@ button {
 
   .day-title {
     font-size: 1.75rem;
+  }
+
+  /* Side panel on tablet/desktop */
+  .detail-drawer {
+    top: 0;
+    left: auto;
+    right: 0;
+    bottom: 0;
+    width: 26rem;
+    max-width: 90vw;
+    max-height: 100vh;
+    border-top: none;
+    border-left: 1px solid var(--border);
+    border-radius: 0;
   }
 }
 
@@ -797,11 +1410,5 @@ button {
     display: block;
     position: sticky;
     top: 5.5rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .months-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

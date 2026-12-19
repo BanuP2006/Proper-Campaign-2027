@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Proper campaign 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/admin" class="brand">
+          <img src="/resources/logo.jpg" alt="Proper campaign 2027 logo" class="brand-logo" width="44" height="44">
+          <div class="brand-text">
+            <h1 class="site-title">Admin Dashboard</h1>
+            <p class="site-subtitle" id="admin-site-subtitle">Proper campaign 2027</p>
+          </div>
+        </a>
+
+        <nav class="header-actions" aria-label="Admin controls">
+          <a href="/?preview=1" class="btn btn-primary" id="preview-user-btn">
+            Preview User Interface
+          </a>
+
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="theme-toggle-btn"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+          >
+            <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
+            <span class="theme-label" id="theme-label">Dark</span>
+          </button>
+
+          <span class="user-account-pill" id="admin-account-pill"></span>
+
+          <button type="button" class="btn btn-ghost" id="logout-btn">Sign out</button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <main class="main-content">
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" role="tab" class="admin-tab-btn is-active" data-tab="settings" aria-selected="true">
+          Site Details
+        </button>
+        <button type="button" role="tab" class="admin-tab-btn" data-tab="events" aria-selected="false">
+          Timetable Events
+        </button>
+        <button type="button" role="tab" class="admin-tab-btn" data-tab="users" aria-selected="false">
+          Manage Admins
+        </button>
+      </div>
+
+      <!-- Tab 1: Site Details -->
+      <section id="tab-settings" class="admin-tab-panel">
+        <div class="admin-card">
+          <h2 class="admin-card-title">Edit Site Details</h2>
+          <form id="site-settings-form" class="admin-form-grid">
+            <div class="form-field">
+              <label for="set-site-title" class="form-label">Website Title</label>
+              <input id="set-site-title" type="text" class="slot-note-input" required>
+            </div>
+
+            <div class="form-field">
+              <label for="set-module-subtitle" class="form-label">Module Subtitle</label>
+              <input id="set-module-subtitle" type="text" class="slot-note-input" required>
+            </div>
+
+            <div class="form-field">
+              <label for="set-start-date" class="form-label">Start Date (YYYY-MM-DD)</label>
+              <input id="set-start-date" type="date" class="slot-note-input" required>
+            </div>
+
+            <div class="form-field">
+              <label for="set-end-date" class="form-label">End Date (YYYY-MM-DD)</label>
+              <input id="set-end-date" type="date" class="slot-note-input" required>
+            </div>
+
+            <div class="form-field">
+              <label for="set-day-start" class="form-label">Day Start Hour (HH:MM)</label>
+              <input id="set-day-start" type="text" class="slot-note-input" required>
+            </div>
+
+            <div class="form-field">
+              <label for="set-day-end" class="form-label">Day End Hour (HH:MM)</label>
+              <input id="set-day-end" type="text" class="slot-note-input" required>
+            </div>
+
+            <div class="form-field">
+              <label for="set-ospe-date" class="form-label">OSPE Revision Date</label>
+              <input id="set-ospe-date" type="date" class="slot-note-input" required>
+            </div>
+
+            <div class="form-field span-2">
+              <label for="set-footer-source" class="form-label">Footer Source Text</label>
+              <input id="set-footer-source" type="text" class="slot-note-input" required>
+            </div>
+
+            <div class="span-2">
+              <button type="submit" class="btn btn-primary" id="save-settings-btn">Save Site Details</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tab 2: Timetable Events -->
+      <section id="tab-events" class="admin-tab-panel" hidden>
+        <div class="admin-card">
+          <h2 class="admin-card-title" id="event-form-heading">Add Official Session</h2>
+          <form id="event-form" class="admin-form-grid">
+            <input type="hidden" id="ev-id">
+            <div class="form-field">
+              <label for="ev-date" class="form-label">Date (YYYY-MM-DD)</label>
+              <input id="ev-date" type="date" class="slot-note-input" required>
+            </div>
+            <div class="form-field">
+              <label for="ev-type" class="form-label">Type</label>
+              <select id="ev-type" class="form-select">
+                <option value="LECTURE">LECTURE</option>
+                <option value="SDL">SDL</option>
+                <option value="FLIP">FLIP</option>
+                <option value="TUTORIAL">TUTORIAL</option>
+                <option value="PBT">PBT</option>
+                <option value="PRACTICAL">PRACTICAL</option>
+                <option value="REVISION">REVISION</option>
+                <option value="EVAL">EVAL</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="ev-start" class="form-label">Start Time (HH:MM)</label>
+              <input id="ev-start" type="text" class="slot-note-input" placeholder="08:00">
+            </div>
+            <div class="form-field">
+              <label for="ev-end" class="form-label">End Time (HH:MM)</label>
+              <input id="ev-end" type="text" class="slot-note-input" placeholder="09:00">
+            </div>
+            <div class="form-field">
+              <label for="ev-subject" class="form-label">Subject</label>
+              <select id="ev-subject" class="form-select">
+                <option value="">None (SDL / Eval)</option>
+                <option value="anatomy">Anatomy</option>
+                <option value="biochemistry">Biochemistry</option>
+                <option value="physiology">Physiology</option>
+                <option value="microbiology">Microbiology</option>
+                <option value="ospe">OSPE</option>
+                <option value="kuppi">Kuppi</option>
+                <option value="seq">SEQ</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="ev-venue" class="form-label">Venue</label>
+              <input id="ev-venue" type="text" class="slot-note-input" placeholder="Main Auditorium">
+            </div>
+            <div class="form-field span-2">
+              <label for="ev-title" class="form-label">Title</label>
+              <input id="ev-title" type="text" class="slot-note-input" required placeholder="Session title">
+            </div>
+            <div class="span-2 admin-inline-actions">
+              <button type="submit" class="btn btn-primary" id="ev-save-btn">Save Event</button>
+              <button type="button" class="btn btn-ghost" id="ev-cancel-btn" hidden>Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-filter-row">
+            <h2 class="admin-card-title" style="margin:0;">Official Sessions (<span id="events-count">0</span>)</h2>
+            <input id="events-filter-input" type="search" class="slot-note-input" style="max-width: 18rem;" placeholder="Filter by date or title...">
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Type</th>
+                  <th>Title</th>
+                  <th>Venue</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="events-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Manage Admins (/admin/users) -->
+      <section id="tab-users" class="admin-tab-panel" hidden>
+        <div class="admin-card">
+          <h2 class="admin-card-title">Add Admin by Google Email</h2>
+          <p class="modal-desc">
+            Pre-approve a Google email as an Admin before they sign in for the first time, or promote an existing user immediately.
+          </p>
+          <form id="preapprove-form" class="admin-form-grid">
+            <div class="form-field">
+              <label for="preapprove-email" class="form-label">Google Email Address</label>
+              <input id="preapprove-email" type="email" class="slot-note-input" required placeholder="colleague@gmail.com">
+            </div>
+            <div class="form-field">
+              <label for="preapprove-name" class="form-label">Name (optional)</label>
+              <input id="preapprove-name" type="text" class="slot-note-input" placeholder="Dr. / Batch Rep">
+            </div>
+            <div class="span-2">
+              <button type="submit" class="btn btn-primary" id="preapprove-btn">Add Admin</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="admin-card-title">Users &amp; Pre-Approved Admins</h2>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                  <th>Name</th>
+                  <th>Provider</th>
+                  <th>Role</th>
+                  <th>Access Control</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

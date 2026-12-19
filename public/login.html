@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Proper campaign 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="auth-heading">
+      <div class="auth-brand">
+        <img src="/resources/logo.jpg" alt="Proper campaign 2027 logo" class="brand-logo" width="48" height="48">
+        <div>
+          <h1 id="auth-heading" class="auth-title">Sign in</h1>
+          <p class="auth-subtitle">Proper campaign 2027</p>
+        </div>
+      </div>
+
+      <div class="auth-alert" id="auth-error" role="alert" hidden></div>
+
+      <div class="google-auth-wrap" id="google-auth-wrap">
+        <div id="google-signin-btn"></div>
+        <p class="google-unconfigured-note" id="google-unconfigured-note" hidden>
+          Google Sign-In will activate once <code>GOOGLE_CLIENT_ID</code> is set in <code>.env</code>.
+        </p>
+      </div>
+
+      <div class="auth-divider" aria-hidden="true"><span>or continue with email</span></div>
+
+      <form id="login-form" class="settings-form" novalidate>
+        <div class="form-field">
+          <label for="login-email" class="form-label">Email address</label>
+          <input id="login-email" name="email" type="email" class="slot-note-input" autocomplete="email" required placeholder="you@example.com">
+        </div>
+
+        <div class="form-field">
+          <label for="login-password" class="form-label">Password</label>
+          <input id="login-password" name="password" type="password" class="slot-note-input" autocomplete="current-password" required placeholder="Enter your password">
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="login-submit-btn">Sign in</button>
+      </form>
+
+      <p class="auth-footer-link">
+        Don&rsquo;t have an account? <a href="/signup">Create account</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="/auth-ui.js" data-mode="login"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proper campaign 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="preview-bar" id="admin-preview-bar" hidden>
+      <div class="preview-bar-inner">
+        <span>Previewing User Interface (Read-Only)</span>
+        <a href="/admin" class="btn btn-ghost">Return to Admin Dashboard</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand" id="brand-link" aria-label="Proper campaign 2027 - Home">
+          <img src="/resources/logo.jpg" alt="Proper campaign 2027 logo" class="brand-logo" width="44" height="44">
+          <div class="brand-text">
+            <h1 class="site-title" id="site-title">Proper campaign 2027</h1>
+            <p class="site-subtitle" id="module-subtitle">Blood, Lymph &amp; Immunology &middot; Batch 37 &middot; Phase I</p>
+          </div>
+        </a>
+
+        <nav class="header-actions" aria-label="Timetable controls">
+          <button type="button" class="btn btn-primary" id="jump-today-btn" aria-label="Jump to today">
+            Today
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="settings-btn"
+            aria-label="Filter by group"
+            title="Filter by tutorial and practical group"
+          >
+            <span class="btn-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+              </svg>
+            </span>
+            <span class="settings-pill-label" id="group-summary-label">Groups: All</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="theme-toggle-btn"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            title="Toggle light and dark theme"
+          >
+            <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
+            <span class="theme-label" id="theme-label">Dark</span>
+          </button>
+
+          <span class="user-account-pill" id="user-account-pill" title="Signed-in account"></span>
+
+          <button type="button" class="btn btn-ghost" id="logout-btn" aria-label="Sign out">
+            Sign out
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="status-banner" id="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <main class="main-content" id="main-content">
+      <!-- Screen 1: All Dates (Home View — Read-Only) -->
+      <section id="home-view" class="view home-view" aria-labelledby="home-heading">
+        <div class="view-intro">
+          <div>
+            <h2 id="home-heading" class="section-heading">Official Study Timetable</h2>
+            <p class="section-meta" id="range-summary"></p>
+          </div>
+        </div>
+
+        <section class="legend-card" aria-label="Subject colour legend">
+          <h3 class="legend-title">Subjects &amp; SDL</h3>
+          <ul class="legend-list" id="home-legend"></ul>
+        </section>
+
+        <div class="months-grid" id="months-container"></div>
+      </section>
+
+      <!-- Screen 2: Day View (Read-Only) -->
+      <section id="day-view" class="view day-view" aria-labelledby="day-heading" hidden>
+        <div class="day-toolbar">
+          <button type="button" class="btn btn-ghost" id="back-btn" aria-label="Back to all dates">
+            &larr; All dates
+          </button>
+
+          <div class="day-nav-group" role="group" aria-label="Day navigation">
+            <button type="button" class="btn btn-ghost" id="prev-day-btn" aria-label="Previous day">
+              &lsaquo; Prev
+            </button>
+            <button type="button" class="btn btn-ghost" id="next-day-btn" aria-label="Next day">
+              Next &rsaquo;
+            </button>
+          </div>
+        </div>
+
+        <div class="day-header">
+          <h2 id="day-heading" class="day-title"></h2>
+          <p class="day-summary" id="day-summary"></p>
+        </div>
+
+        <div class="all-day-banner" id="day-all-day-banner" hidden></div>
+
+        <section class="legend-card" aria-label="Subject colour legend">
+          <h3 class="legend-title">Subjects &amp; SDL</h3>
+          <ul class="legend-list" id="day-legend"></ul>
+        </section>
+
+        <div class="day-layout">
+          <div class="day-grid-column">
+            <p class="no-official-notice" id="no-official-notice" hidden>No official sessions scheduled for this date.</p>
+
+            <div class="time-grid-card is-readonly" id="time-grid-card">
+              <div class="time-grid-header" aria-hidden="true">
+                <div class="tg-corner">Time</div>
+                <div class="tg-col-head tg-head-official">Official Timetable</div>
+              </div>
+              <div class="time-grid-body" id="time-grid-body">
+                <div class="time-gutter" id="time-gutter" aria-hidden="true"></div>
+                <div class="lane lane-official" id="lane-official" role="region" aria-label="Official faculty timetable"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="mini-calendar-panel" aria-label="Month mini calendar">
+            <div class="mini-calendar-card" id="mini-calendar"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="footer-source">Source: Blood, Lymph &amp; Immunology Module &ndash; Batch 37 &ndash; 2026 Phase I timetable</p>
+    </footer>
+  </div>
+
+  <!-- Read-Only Session Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="detail-drawer"
+    id="detail-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <div class="drawer-header-text">
+        <div class="drawer-badges" id="drawer-badges"></div>
+        <h3 class="drawer-title" id="drawer-title"></h3>
+      </div>
+      <button type="button" class="btn btn-icon drawer-close" id="drawer-close-btn" aria-label="Close panel">
+        &times;
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Read-Only Group Filter Modal -->
+  <div class="modal-backdrop" id="settings-backdrop" hidden></div>
+  <div
+    class="modal-dialog"
+    id="settings-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-modal-title"
+    hidden
+  >
+    <div class="modal-header">
+      <h3 class="modal-title" id="settings-modal-title">Filter by Group</h3>
+      <button type="button" class="btn btn-icon modal-close" id="settings-close-btn" aria-label="Close group filter">
+        &times;
+      </button>
+    </div>
+    <p class="modal-desc">
+      Filter which tutorial group (A&ndash;D) and practical group (A&ndash;C) sessions you view.
+    </p>
+    <form id="settings-form" class="settings-form">
+      <div class="form-field">
+        <label for="tutorial-group-select" class="form-label">My tutorial group</label>
+        <select id="tutorial-group-select" class="form-select">
+          <option value="All">All groups (A–D)</option>
+          <option value="A">Group A</option>
+          <option value="B">Group B</option>
+          <option value="C">Group C</option>
+          <option value="D">Group D</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="practical-group-select" class="form-label">My practical group</label>
+        <select id="practical-group-select" class="form-select">
+          <option value="All">All groups (A–C)</option>
+          <option value="A">Group A</option>
+          <option value="B">Group B</option>
+          <option value="C">Group C</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary">Apply filter</button>
+        <button type="button" class="btn btn-ghost" id="settings-show-all-btn">Show all groups</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

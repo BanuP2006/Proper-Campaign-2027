@@ -1,8 +1,29 @@
-# Ignore everything in this folder except the Proper campaign 2027 static site
+# Ignore everything in this folder except the Proper campaign 2027 app files
 *
 !.gitignore
-!index.html
-!styles.css
-!app.js
+!package.json
+!package-lock.json
+!.env.example
+!server.js
+!db.js
+!auth.js
+!schedule-data.js
+!public/
+!public/**
 !resources/
 !resources/logo.jpg
+
+# Never commit secrets, dependencies, local databases, or build artifacts
+.env
+.env.local
+.env*.local
+.env.*
+!.env.example
+node_modules/
+.next/
+dist/
+build/
+data/
+*.db
+*.db-shm
+*.db-wal
